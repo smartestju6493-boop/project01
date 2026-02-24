@@ -9,7 +9,7 @@ from datetime import datetime
 # 설정 정보
 # =====================
 DB_USER = "datauser"
-DB_PASS = "DataPass2024!"
+DB_PASS = "DataPass2026!"
 DB_NAME = "datadb"
 ES_URL = "http://localhost:8903"
 
@@ -28,7 +28,6 @@ def init_postgresql():
         )
         cur = conn.cursor()
 
-        # 0️⃣ 기존 테이블 전체 삭제
         drop_query = """
         DROP TABLE IF EXISTS
             search_logs,
@@ -42,10 +41,8 @@ def init_postgresql():
         """
         cur.execute(drop_query)
 
-        # 1️⃣ 테이블 재생성
         create_queries = [
 
-            # Users
             """
             CREATE TABLE users (
                 user_id VARCHAR(50) PRIMARY KEY,
@@ -62,7 +59,6 @@ def init_postgresql():
             );
             """,
 
-            # Inquiry Board (게시판)
             """
             CREATE TABLE inquiry_board (
                 inquiry_board_id BIGSERIAL PRIMARY KEY,
@@ -76,7 +72,6 @@ def init_postgresql():
             );
             """,
 
-            # Comments
 """
             CREATE TABLE comments (
                 comment_id BIGSERIAL PRIMARY KEY,
@@ -88,11 +83,10 @@ def init_postgresql():
             CREATE INDEX idx_comments_inquiry_board_id ON comments(inquiry_board_id);
             """,
 
-            # Products
             """
             CREATE TABLE products (
                 product_id VARCHAR(20) PRIMARY KEY,
-                #origine_prod_id VARCHAR(50),
+                -- origine_prod_id VARCHAR(50),
                 model_code VARCHAR(50),
                 brand_name VARCHAR(100),
                 prod_name VARCHAR(50),
@@ -104,7 +98,6 @@ def init_postgresql():
             );
             """,
 
-               # Brand Sequence file
             """
             CREATE TABLE IF NOT EXISTS brand_sequences (
                 brand_name VARCHAR(50) PRIMARY KEY,
@@ -112,7 +105,6 @@ def init_postgresql():
             );
             """,
 
-            # Naver Prices
             """
             CREATE TABLE naver_prices (
                 nprice_id BIGSERIAL PRIMARY KEY,
@@ -128,18 +120,16 @@ def init_postgresql():
             """,
             "CREATE INDEX idx_naver_prices_product_id ON naver_prices(product_id);",
 
-            # Product Features
             """
             CREATE TABLE product_features (
                 product_id VARCHAR(20) PRIMARY KEY REFERENCES products(product_id),
                 detected_desc VARCHAR(1000),
                 create_dt TIMESTAMP DEFAULT NOW(),
                 update_dt TIMESTAMP DEFAULT NOW(),
-                crop_path array
+                crop_path text[]
             );
             """,
 
-            # Search Logs
             """
             CREATE TABLE search_logs (
                 log_id BIGSERIAL PRIMARY KEY,
@@ -186,7 +176,7 @@ def init_mongodb():
             host="localhost",
             port=27017,
             username="datauser",
-            password="DataPass2024!",
+            password="DataPass2026!",
             authSource="admin"
         )
 

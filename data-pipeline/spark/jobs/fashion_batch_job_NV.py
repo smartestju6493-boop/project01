@@ -12,10 +12,13 @@ from dotenv import load_dotenv
 # 현재 실행 위치가 ~/main-project-lookalike/data-pipeline/spark/jobs 이므로
 # 상위 상위 폴더(~/main-project-lookalike)에 있는 .env를 찾아가야 합니다.
 dotenv_path = os.path.join(os.path.dirname(__file__), '../../../.env')
-load_dotenv(dotenv_path)
-NAVER_CLIENT_ID = os.getenv("NAVER_CLIENT_ID")
-NAVER_CLIENT_SECRET = os.getenv("NAVER_CLIENT_SECRET")
+load_dotenv(dotenv_path, override=True)
+NAVER_CLIENT_ID = "P8VMs8BhXzp3_B1W5H65"
+NAVER_CLIENT_SECRET = "sss0tmNxwC"
 NAVER_URL = "https://openapi.naver.com/v1/search/shop.json"
+
+print(f"🧐 ID 확인: {repr(NAVER_CLIENT_ID)}")
+print(f"🧐 SECRET 확인: {repr(NAVER_CLIENT_SECRET)}")
 
 # 제대로 읽어왔는지 확인용 (보안을 위해 앞글자만 출력)
 # if NAVER_CLIENT_ID:
@@ -57,6 +60,8 @@ try:
     print(f"📦 오늘 등록 상품 수: {len(products)}")
 
     for product_id, prod_name, brand_name in products:
+        
+        time.sleep(0.2)
 
         if not brand_name or not prod_name:
             print(f"⚠ {product_id} 검색어 부족 → 패스")

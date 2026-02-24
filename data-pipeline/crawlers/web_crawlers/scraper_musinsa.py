@@ -13,16 +13,12 @@ LOCAL_OUTPUT_PATH = f"crawlers/data/{BRAND_NAME}_json_files"
 TODAY_STR = datetime.now().strftime('%Y%m%d') # 20260215 형태
 ##
 TARGET_MAP = {
-    'MEN': {
-        'TOPS': ['https://www.musinsa.com/categories/item/001'],
-        'OUTER': ['https://www.musinsa.com/categories/item/002'],
-        'PANTS': ['https://www.musinsa.com/categories/item/003']
-    },
-    'WOMEN': {
-        'TOPS': ['https://www.musinsa.com/categories/item/001?d_cat_cd=001'],
-        'PANTS': ['https://www.musinsa.com/categories/item/003?d_cat_cd=003']
+    "Men": {
+        "Outer": [
+            "https://www.musinsa.com/brand/musinsastandard/products?categoryCode=002008&gf=A"
+            ]
+        }
     }
-}
 ## 26.2.15 
 # --- 하둡 설정 (Spark 프로그램과 경로 통일) ---
 HDFS_URL = "http://namenode:9870"  # Docker 내부 통신용

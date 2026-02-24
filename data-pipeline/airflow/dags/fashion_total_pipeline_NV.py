@@ -32,11 +32,11 @@ with DAG(
 
     # 1. 브랜드 정의 (크롤러키: 스파크파일키)
     brands = {
-        #'topten': 'TT',
-        #'8seconds': '8S',
+        'topten': 'TT',
+        '8seconds': '8S',
         #'zara': 'ZR',
-        'uniqlo': 'UQ',
-        #'musinsa': 'MS'
+        #'uniqlo': 'UQ',
+        'musinsa': 'MS'
     }
 
     for crawler_key, spark_key in brands.items():
